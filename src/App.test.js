@@ -44,7 +44,7 @@ async function answerTranslateRound(count) {
 
 it('shows a lesson explanation, practice buttons and sentence list, and runs a round', async () => {
   await renderApp();
-  fireEvent.click(screen.getByRole('button', { name: /Grammar/ }));
+  fireEvent.click(screen.getByRole('button', { name: /Grammar(?! Guide)/ }));
   fireEvent.click(screen.getByText('Greetings and introductions'));
 
   expect(screen.getByRole('heading', { name: 'Introducing yourself' })).toBeInTheDocument();
@@ -76,7 +76,7 @@ it('asks the sentences in a shuffled order, each exactly once', async () => {
   // With Math.random() always 0, the shuffle gives a fixed order that differs from the lesson's.
   const random = jest.spyOn(Math, 'random').mockReturnValue(0);
   await renderApp();
-  fireEvent.click(screen.getByRole('button', { name: /Grammar/ }));
+  fireEvent.click(screen.getByRole('button', { name: /Grammar(?! Guide)/ }));
   fireEvent.click(screen.getByText('Greetings and introductions'));
   fireEvent.click(screen.getByRole('button', { name: 'Read English, write Catalan' }));
 
@@ -148,7 +148,7 @@ it('shows the reviews due in a module, and reviewing them updates their cards', 
     ],
   });
   await renderApp(client);
-  fireEvent.click(screen.getByRole('button', { name: /Grammar/ }));
+  fireEvent.click(screen.getByRole('button', { name: /Grammar(?! Guide)/ }));
 
   expect(await screen.findByText('4 reviews due')).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Hear Catalan, transcribe it (1)' })).toBeInTheDocument();
@@ -179,7 +179,7 @@ it('lists completed lessons from the database and practises 15 of their sentence
     ],
   });
   await renderApp(client);
-  fireEvent.click(screen.getByRole('button', { name: /Grammar/ }));
+  fireEvent.click(screen.getByRole('button', { name: /Grammar(?! Guide)/ }));
 
   expect(await screen.findByText('Mixed practice from 1 lesson')).toBeInTheDocument();
   expect(screen.getAllByText(/^Completed (?!lessons)/)).toHaveLength(1);
@@ -209,4 +209,37 @@ it('saves a lesson’s first finished round in each mode to the database', async
 
   expect(client.uploadedRounds).toEqual([expect.objectContaining({ lessonId: 'ca-ara-lesson-01', mode: 'translate' })]);
   expect(client.uploadedCards).toHaveLength(15);
+});
+
+it('opens a grammar guide and renders its Markdown, offering a retry if it can’t load', async () => {
+  const realFetch = global.fetch;
+  const fs = require('fs');
+  const path = require('path');
+  // In tests a guide's URL is its file name, so the fake fetch reads it from src/guides/.
+  global.fetch = jest.fn(async (url) => ({
+    ok: true,
+    text: async () => fs.readFileSync(path.join(__dirname, 'guides', path.basename(url)), 'utf8'),
+  }));
+  global.fetch.mockRejectedValueOnce(new Error('offline'));
+  try {
+    await renderApp();
+    fireEvent.click(screen.getByRole('button', { name: /Grammar Guide/ }));
+    expect(screen.getByRole('heading', { name: 'Grammar Guide' })).toBeInTheDocument();
+    expect(screen.getAllByRole('listitem')).toHaveLength(5);
+
+    fireEvent.click(screen.getByRole('button', { name: /Nouns and articles/ }));
+    expect(await screen.findByText(/Couldn’t load this guide/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /Catalan Nouns and Articles/ })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Level A1: The Basics' })).toBeInTheDocument();
+    expect(screen.getAllByRole('table').length).toBeGreaterThan(0);
+    expect(document.querySelector('.guide').textContent).not.toContain('\\rightarrow');
+
+    fireEvent.click(screen.getByRole('button', { name: '← Back' }));
+    expect(screen.getByRole('heading', { name: 'Grammar Guide' })).toBeInTheDocument();
+  } finally {
+    global.fetch = realFetch;
+  }
 });

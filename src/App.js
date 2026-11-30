@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import './App.css';
 import t from './strings';
 import lessons, { sections, sectionOf } from './lessons';
+import guides from './guides';
 import { loadProgress, saveResult } from './utils/progress';
 import { cardsIn, lessonCompletionTimes } from './utils/review';
 import { createReviewStore } from './utils/reviewStore';
@@ -11,6 +12,8 @@ import LessonScreen from './components/LessonScreen';
 import CompletedLessons, { MIXED_ROUND_SIZE } from './components/CompletedLessons';
 import PracticeSession from './components/PracticeSession';
 import Results from './components/Results';
+import GuideList from './components/GuideList';
+import GuideScreen from './components/GuideScreen';
 
 const exercisesById = new Map(lessons.flatMap((lesson) => lesson.exercises).map((e) => [e.id, e]));
 const exerciseIdsBySection = new Map(
@@ -32,6 +35,8 @@ function useNow() {
 //   { name: 'section', sectionId }                 (a module's page, listing its lessons)
 //   { name: 'lesson', lessonId }
 //   { name: 'completed', sectionId }               (a module's completed lessons)
+//   { name: 'guides' }                             (the Grammar Guide's list of guides)
+//   { name: 'guide', guideId }                     (one grammar guide)
 //   { name: 'practice', kind, mode, attempt, ... } (attempt changes to restart a round)
 //   { name: 'results', kind, mode, correct, total, ... }
 // where mode is 'translate', 'listen' or 'speak', and kind is what's practised:
@@ -71,6 +76,8 @@ function App({ client }) {
   const openSection = (sectionId) => show({ name: 'section', sectionId });
   const openLesson = (lessonId) => show({ name: 'lesson', lessonId });
   const openCompleted = (sectionId) => show({ name: 'completed', sectionId });
+  const openGuides = () => show({ name: 'guides' });
+  const openGuide = (guideId) => show({ name: 'guide', guideId });
   const practise = (fields) => show({ name: 'practice', ...fields, attempt: Date.now() });
 
   // What a practice screen practises, how its results are titled, and where it goes back to.
@@ -123,7 +130,21 @@ function App({ client }) {
         </header>
       )}
 
-      {screen.name === 'home' && <ModuleList sections={sections} progress={progress} onOpen={openSection} />}
+      {screen.name === 'home' && (
+        <ModuleList
+          sections={sections}
+          guideCount={guides.length}
+          progress={progress}
+          onOpen={openSection}
+          onOpenGuide={openGuides}
+        />
+      )}
+
+      {screen.name === 'guides' && <GuideList guides={guides} onSelect={openGuide} onBack={goHome} />}
+
+      {screen.name === 'guide' && (
+        <GuideScreen guide={guides.find((g) => g.id === screen.guideId)} onBack={openGuides} />
+      )}
 
       {screen.name === 'section' && (
         <LessonList

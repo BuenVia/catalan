@@ -6,7 +6,8 @@ import ReviewPanel from './ReviewPanel';
 const formatDate = (ms) => new Date(ms).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 
 // The home screen: one button per module, each opening that module's page (through `onOpen`).
-export function ModuleList({ sections, progress, onOpen }) {
+// After the modules comes the Grammar Guide (through `onOpenGuide`).
+export function ModuleList({ sections, guideCount, progress, onOpen, onOpenGuide }) {
   return (
     <main className="page">
       <ul className="lesson-list">
@@ -29,6 +30,17 @@ export function ModuleList({ sections, progress, onOpen }) {
             </li>
           );
         })}
+        <li>
+          <button type="button" className="lesson-card section-card" onClick={onOpenGuide}>
+            <span className="lesson-icon" aria-hidden="true">📖</span>
+            <span className="lesson-text">
+              <span className="lesson-number">{t.guideCount(guideCount)}</span>
+              <span className="lesson-title">{t.grammarGuide}</span>
+              <span className="section-description">{t.grammarGuideDescription}</span>
+            </span>
+            <span className="section-arrow" aria-hidden="true">→</span>
+          </button>
+        </li>
       </ul>
     </main>
   );

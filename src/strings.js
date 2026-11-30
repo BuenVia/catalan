@@ -80,6 +80,14 @@ const strings = {
   noCompletedLessons:
     'Finish a writing round and a listening round of a lesson and its sentences will appear here.',
   practiseRandom: (n) => `Practise ${n} random sentences`,
+
+  grammarGuide: 'Grammar Guide',
+  grammarGuideDescription: 'Reference notes on nouns, pronouns, adjectives, adverbs and verbs, from A1 to B1',
+  guideCount: (n) => `${n} guides`,
+  guideLevels: 'A1–B1',
+  guideLoading: 'Loading the guide…',
+  guideFailed: 'Couldn’t load this guide. Check your connection and try again.',
+  tryAgain: 'Try again',
 };
 
 export default strings;
