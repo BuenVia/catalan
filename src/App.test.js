@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom';
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import App from './App';
 import lessons from './lessons';
 
@@ -23,8 +24,12 @@ function fakeClient({ cards = [], rounds = [] } = {}) {
 }
 
 // Waits for the first sync, so its updates don't land after the test has moved on.
-async function renderApp(client = null) {
-  render(<App client={client} />);
+async function renderApp(client = null, path = '/') {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App client={client} />
+    </MemoryRouter>
+  );
   await act(async () => {});
 }
 
@@ -242,4 +247,31 @@ it('opens a grammar guide and renders its Markdown, offering a retry if it canâ€
   } finally {
     global.fetch = realFetch;
   }
+});
+
+it('opens pages straight from their URLs', async () => {
+  await renderApp(null, '/lessons/ca-ara-lesson-01');
+  expect(screen.getByRole('heading', { name: 'Task: greet and introduce yourself' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'â† Back' }));
+  expect(screen.getByRole('heading', { name: 'CPNL' })).toBeInTheDocument();
+});
+
+it('starts a lesson round from its URL', async () => {
+  await renderApp(null, '/lessons/ca-a1-lesson-01/practice/translate');
+  expect(screen.getByText('Sentence 1 of 15')).toBeInTheDocument();
+});
+
+it('sends unknown URLs to the nearest page that exists', async () => {
+  await renderApp(null, '/no/such/page');
+  expect(screen.getAllByRole('button', { name: /^\d+ lessons/ })).toHaveLength(3);
+});
+
+it('sends a round with an unknown mode back to its lesson', async () => {
+  await renderApp(null, '/lessons/ca-a1-lesson-01/practice/sing');
+  expect(screen.getByRole('heading', { name: 'Introducing yourself' })).toBeInTheDocument();
+});
+
+it('sends a review opened without its sentences back to the module', async () => {
+  await renderApp(null, '/modules/verbs/review/translate');
+  expect(screen.getByRole('heading', { name: 'Verbs' })).toBeInTheDocument();
 });
