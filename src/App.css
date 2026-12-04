@@ -267,6 +267,29 @@ button:disabled {
   font-size: 1rem;
 }
 
+.level-picker {
+  display: flex;
+  gap: 8px;
+}
+
+.level-button {
+  flex: 1;
+  padding: 8px 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.level-button.is-selected {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
 .mode-best {
   font-weight: 600;
   opacity: 0.85;

@@ -13,6 +13,8 @@ import SpeakPrompt from './exercises/SpeakPrompt';
 //   translate  read the English, type the Catalan (any accepted wording passes)
 //   listen     hear the Catalan, type exactly what was said
 //   speak      read the English, say the Catalan (any accepted wording passes)
+// The Grammar Guide's sentences are prompted in Spanish instead of English, and name the part of
+// the guide they practise (`concept`).
 export default function PracticeSession({
   exercises,
   roundSize = exercises.length,
@@ -34,6 +36,8 @@ export default function PracticeSession({
   const total = queue.length;
   const exercise = queue[position];
   const isLast = position + 1 === total;
+  const prompt = exercise.spanish ?? exercise.english;
+  const promptLang = exercise.spanish ? 'es' : 'en';
   const canSubmit = mode === 'speak' ? heard.length > 0 : Boolean(value.trim());
 
   useEffect(() => {
@@ -83,10 +87,12 @@ export default function PracticeSession({
       </div>
 
       <div className="session-body" key={exercise.id}>
-        <p className="lesson-number">{t.sentenceOf(position + 1, total)}</p>
+        <p className="lesson-number">
+          {exercise.concept ? t.sentenceOfIn(position + 1, total, exercise.concept) : t.sentenceOf(position + 1, total)}
+        </p>
         <h2 className="instruction">{t.instructions[mode]}</h2>
 
-        {mode !== 'listen' && <p className="prompt">{exercise.english}</p>}
+        {mode !== 'listen' && <p className="prompt" lang={promptLang}>{prompt}</p>}
         {mode === 'listen' && <ListenPrompt exercise={exercise} autoPlay={!verdict} />}
 
         {mode === 'speak' ? (
@@ -108,7 +114,7 @@ export default function PracticeSession({
             {verdict === ACCENTS_ONLY && <p>{t.accentsOnly}</p>}
             {mode === 'speak' && <p>{t.heard(value)}</p>}
             <p className="feedback-answer" lang="ca">{exercise.answer}</p>
-            <p>{exercise.english}</p>
+            <p lang={promptLang}>{prompt}</p>
             {mode === 'speak' && (
               <button
                 type="button"
