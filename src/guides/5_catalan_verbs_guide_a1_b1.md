@@ -220,7 +220,7 @@ At the B1 level, mastering verbal periphrases will make your Catalan sound truly
 | Structure | Meaning | Example |
 | :--- | :--- | :--- |
 | **haver de + infinitive** | to have to / must (personal obligation) | ***Has d'**estudiar més.* (You have to study more.) |
-| **caldre + infinitive / que + subj.** | to be necessary (impersonal) | ***Cal** portar paraguas.* (It is necessary to bring an umbrella.) |
+| **caldre + infinitive / que + subj.** | to be necessary (impersonal) | ***Cal** portar paraigua.* (It is necessary to bring an umbrella.) |
 | **acabar de + infinitive** | to have just done something | ***Acabo d'**arribar.* (I have just arrived.) |
 | **tornar a + infinitive** | to do something again | ***Torna a** ploure.* (It is raining again.) |
 | **estar + gerund (-ant / -ent / -int)** | to be doing right now (ongoing) | ***Estic llegint** un llibre.* (I am reading a book.) |

@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import App from './App';
 import lessons from './lessons';
+import guides from './guides';
 
 beforeEach(() => {
   localStorage.clear();
@@ -21,6 +22,15 @@ function fakeClient({ cards = [], rounds = [] } = {}) {
     insertRounds: async (list) => client.uploadedRounds.push(...list),
   };
   return client;
+}
+
+// For tests of a guide's practice buttons: the guide itself starts downloading but never arrives.
+const realFetch = global.fetch;
+afterEach(() => {
+  global.fetch = realFetch;
+});
+function stubGuideDownloads() {
+  global.fetch = jest.fn(() => new Promise(() => {}));
 }
 
 // Waits for the first sync, so its updates don't land after the test has moved on.
@@ -247,6 +257,44 @@ it('opens a grammar guide and renders its Markdown, offering a retry if it can�
   } finally {
     global.fetch = realFetch;
   }
+});
+
+it('practises a guide’s sentences at the chosen level, from Spanish, and saves the best score', async () => {
+  stubGuideDownloads();
+  await renderApp(null, '/guides/pronouns');
+  expect(screen.getByRole('button', { name: 'A1', pressed: true })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'B1' }));
+  expect(screen.getByRole('button', { name: 'B1', pressed: true })).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Read Spanish, write Catalan' }));
+  expect(screen.getByText(/^Sentence 1 of 20 · /)).toBeInTheDocument();
+  const bySpanish = Object.fromEntries(
+    guides.find((g) => g.id === 'pronouns').practice.B1.map((e) => [e.spanish, e.answer])
+  );
+  for (let i = 0; i < 20; i++) {
+    const prompt = screen.getByText((_, el) => el.classList.contains('prompt'));
+    expect(prompt).toHaveAttribute('lang', 'es');
+    fireEvent.change(screen.getByPlaceholderText('Your answer in Catalan'), {
+      target: { value: i === 0 ? 'wrong' : bySpanish[prompt.textContent] },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
+    expect(screen.getByText(i === 0 ? '✗ Incorrect' : '✓ Correct')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: i === 19 ? 'See results' : 'Next sentence' }));
+  }
+
+  expect(screen.getByText('19 / 20')).toBeInTheDocument();
+  expect(screen.getByText('Pronouns B1 · Read Spanish, write Catalan')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Back to the guide' }));
+  expect(screen.getByRole('button', { name: 'B1', pressed: true })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /Read Spanish, write Catalan · ✓ 19\/20/ })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'A1' }));
+  expect(screen.getByRole('button', { name: 'Read Spanish, write Catalan' })).toBeInTheDocument();
+});
+
+it('sends a guide round at an unknown level back to the guide', async () => {
+  stubGuideDownloads();
+  await renderApp(null, '/guides/pronouns/practice/C2/translate');
+  expect(screen.getByRole('button', { name: 'A1', pressed: true })).toBeInTheDocument();
 });
 
 it('opens pages straight from their URLs', async () => {

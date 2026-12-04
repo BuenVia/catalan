@@ -97,7 +97,7 @@ Just like "-ly" in English, Catalan creates adverbs of manner by adding the suff
 | *ràpid* | *ràpida* | **ràpidament** | quickly |
 | *lent* | *lenta* | **lentament** | slowly |
 | *fàcil* | *fàcil* | **fàcilment** | easily |
-| *feliç* | *feliça* | **feliçment** | happily |
+| *feliç* | *feliç* | **feliçment** | happily |
 | *clar* | *clara* | **clarament** | clearly |
 | *boig* | *boja* | **bojament** | madly / crazily |
 
@@ -170,7 +170,7 @@ At the B1 level, your focus shifts to subtle distinctions between similar adverb
 * **després**: Means "afterwards" or "later" in a sequence.
   * *Primer dinarem i **després** farem un cafè.* (First we'll have lunch and afterwards we'll have a coffee.)
 
-#### C. *Només* / *Nomes* vs. *Tan sols* vs. *Solament*
+#### C. *Només* vs. *Tan sols* vs. *Solament*
 All mean "only" or "just".
 * **només** is the most common in everyday speech and writing (*Només tinc cinc euros*).
 * **tan sols** adds a slightly stronger emphasis (*Tan sols volia ajudar* — I just wanted to help).

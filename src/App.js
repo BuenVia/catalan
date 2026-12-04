@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import { Navigate, Outlet, Route, Routes, useLocation, useNavigate, useParams } from 'react-router';
+import { Navigate, Outlet, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import './App.css';
 import t from './strings';
 import lessons, { sections, sectionOf } from './lessons';
-import guides from './guides';
+import guides, { LEVELS, practiceKey } from './guides';
 import { loadProgress, saveResult } from './utils/progress';
 import { cardsIn, lessonCompletionTimes } from './utils/review';
 import { createReviewStore } from './utils/reviewStore';
@@ -14,7 +14,7 @@ import CompletedLessons, { MIXED_ROUND_SIZE } from './components/CompletedLesson
 import PracticeSession from './components/PracticeSession';
 import Results from './components/Results';
 import GuideList from './components/GuideList';
-import GuideScreen from './components/GuideScreen';
+import GuideScreen, { GUIDE_ROUND_SIZE } from './components/GuideScreen';
 
 const exercisesById = new Map(lessons.flatMap((lesson) => lesson.exercises).map((e) => [e.id, e]));
 const exerciseIdsBySection = new Map(
@@ -32,7 +32,8 @@ const MODES = ['translate', 'listen', 'speak'];
 //   /lessons/:lessonId                        a lesson
 //   /lessons/:lessonId/practice/:mode         a round of a lesson's sentences
 //   /guides                                   the Grammar Guide's list of guides
-//   /guides/:guideId                          one grammar guide
+//   /guides/:guideId?level=A2                 one grammar guide, with its practice set to a level
+//   /guides/:guideId/practice/:level/:mode    a random selection of a guide's sentences at a level
 // where mode is 'translate', 'listen' or 'speak'. A round's results replace it at the same URL.
 export const paths = {
   home: () => '/',
@@ -43,7 +44,8 @@ export const paths = {
   lesson: (lessonId) => `/lessons/${lessonId}`,
   practice: (lessonId, mode) => `/lessons/${lessonId}/practice/${mode}`,
   guides: () => '/guides',
-  guide: (guideId) => `/guides/${guideId}`,
+  guide: (guideId, level) => `/guides/${guideId}${level ? `?level=${level}` : ''}`,
+  guidePractice: (guideId, level, mode) => `/guides/${guideId}/practice/${level}/${mode}`,
 };
 
 // The current time, kept fresh enough that cards fall due while a page is open.
@@ -99,12 +101,24 @@ function GuidesPage() {
   );
 }
 
-function GuidePage() {
+function GuidePage({ progress }) {
   const navigate = useNavigate();
   const { guideId } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const guide = guides.find((g) => g.id === guideId);
   if (!guide) return <Navigate to={paths.guides()} replace />;
-  return <GuideScreen guide={guide} onBack={() => navigate(paths.guides())} />;
+  const requested = searchParams.get('level');
+  const level = guide.practice?.[requested] ? requested : LEVELS.find((l) => guide.practice?.[l]);
+  return (
+    <GuideScreen
+      guide={guide}
+      level={level}
+      onLevel={(l) => setSearchParams({ level: l }, { replace: true })}
+      bestFor={(l) => progress[practiceKey(guide.id, l)]}
+      onPractise={(l, mode) => navigate(paths.guidePractice(guide.id, l, mode))}
+      onBack={() => navigate(paths.guides())}
+    />
+  );
 }
 
 function SectionPage({ progress, completedAt, cards, now, syncStatus }) {
@@ -161,7 +175,20 @@ function LessonPage({ progress }) {
 }
 
 // A round of practice, then its results in its place. Retrying starts a fresh round.
-function Round({ exercises, roundSize, mode, title, backLabel, backTo, retry, store, onRoundComplete, onResult }) {
+// Without a `store`, answers don't go into the spaced-repetition reviews.
+function Round({
+  exercises,
+  roundSize,
+  mode,
+  modeLabels,
+  title,
+  backLabel,
+  backTo,
+  retry,
+  store,
+  onRoundComplete,
+  onResult,
+}) {
   const navigate = useNavigate();
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState(null);
@@ -174,6 +201,7 @@ function Round({ exercises, roundSize, mode, title, backLabel, backTo, retry, st
         <Results
           title={title}
           mode={mode}
+          modeLabels={modeLabels}
           correct={result.correct}
           total={result.total}
           onRetry={
@@ -197,7 +225,7 @@ function Round({ exercises, roundSize, mode, title, backLabel, backTo, retry, st
       exercises={exercises}
       roundSize={roundSize}
       mode={mode}
-      onAnswer={(exercise, passed) => store.recordAnswer(exercise.id, mode, passed)}
+      onAnswer={(exercise, passed) => store?.recordAnswer(exercise.id, mode, passed)}
       onRoundComplete={onRoundComplete}
       onFinish={(r) => {
         onResult?.(r);
@@ -271,6 +299,29 @@ function MixedRound({ store, completedAt }) {
   );
 }
 
+// A guide's practice is kept apart from the lessons: its best score per level and mode is saved,
+// but its sentences don't come back for review.
+function GuideRound({ setProgress }) {
+  const { guideId, level, mode } = useParams();
+  const guide = guides.find((g) => g.id === guideId);
+  if (!guide) return <Navigate to={paths.guides()} replace />;
+  const exercises = guide.practice?.[level];
+  if (!exercises || !MODES.includes(mode)) return <Navigate to={paths.guide(guide.id)} replace />;
+  return (
+    <Round
+      exercises={exercises}
+      roundSize={GUIDE_ROUND_SIZE}
+      mode={mode}
+      modeLabels={t.guideModes}
+      title={`${guide.title} ${level}`}
+      backLabel={t.backToGuide}
+      backTo={paths.guide(guide.id, level)}
+      retry
+      onResult={({ correct, total }) => setProgress(saveResult(practiceKey(guide.id, level), mode, correct, total))}
+    />
+  );
+}
+
 // `client` is for tests; by default it comes from the Supabase settings in .env.local.
 function App({ client }) {
   const [progress, setProgress] = useState(loadProgress);
@@ -303,7 +354,7 @@ function App({ client }) {
         <Route element={<WithHeader />}>
           <Route index element={<HomePage progress={progress} />} />
           <Route path="guides" element={<GuidesPage />} />
-          <Route path="guides/:guideId" element={<GuidePage />} />
+          <Route path="guides/:guideId" element={<GuidePage progress={progress} />} />
           <Route
             path="modules/:sectionId"
             element={
@@ -318,6 +369,10 @@ function App({ client }) {
         <Route
           path="lessons/:lessonId/practice/:mode"
           element={<LessonRound key={location.key} store={store} setProgress={setProgress} />}
+        />
+        <Route
+          path="guides/:guideId/practice/:level/:mode"
+          element={<GuideRound key={location.key} setProgress={setProgress} />}
         />
         <Route path="modules/:sectionId/review/:mode" element={<ReviewRound key={location.key} store={store} />} />
         <Route

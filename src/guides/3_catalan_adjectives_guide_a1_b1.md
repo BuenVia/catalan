@@ -74,8 +74,8 @@ When forming the feminine singular (**-a**) or plural (**-es**), spelling adjust
 | **-c** $\rightarrow$ **-ga** | *gro**c*** $\rightarrow$ *gro**ga*** | *gro**cs*** | *gro**gues*** | yellow |
 | **-c** $\rightarrow$ **-ca** | *blan**c*** $\rightarrow$ *blan**ca*** | *blan**cs*** | *blan**ques*** | white |
 | **-g** $\rightarrow$ **-ja** | *boi**g*** $\rightarrow$ *bo**ja*** | *boi**gs*** | *bo**ges*** | crazy |
-| **-ç** $\rightarrow$ **-ça** | *feli**ç*** $\rightarrow$ *feli**ça*** | *feli**ços*** | *feli**ces*** | happy |
-| **-qü / -gü** | *anti**c*** $\rightarrow$ *anti**gua*** | *anti**cs*** | *anti**gües*** | old / ancient |
+| **-ç** (one ending) | *feli**ç*** (masc. and fem.) | *feli**ços*** | *feli**ces*** | happy |
+| **-c** $\rightarrow$ **-ga** | *anti**c*** $\rightarrow$ *anti**ga*** | *anti**cs*** | *anti**gues*** | old / ancient |
 
 *Note on **-s** endings:* Many adjectives ending in *-s* double the *s* in the feminine and plural to preserve the unvoiced /s/ sound:
 * *gros* $\rightarrow$ *gro**ss**a*, *gro**ss**os*, *gro**ss**es* (big/fat)
@@ -155,7 +155,7 @@ For several key adjectives, changing the position completely changes the transla
 A few masculine singular adjectives drop their final vowel or syllable when placed directly before a masculine singular noun:
 
 * **bo** $\rightarrow$ **bon**: *un **bon** llibre* (a good book), *un **bon** any* (a good year).
-* **mal** (replaces *dolent* before a noun): *un **mal** moment* (a bad moment), *tenir **mal** cap* (to have a headache).
+* **mal** (replaces *dolent* before a noun): *un **mal** moment* (a bad moment), *tenir **mal** de cap* (to have a headache).
 * **sant** $\rightarrow$ **sant** (before consonants) / **san** (before *Tomàs*, *Toribi* — rare): *Sant Jordi* (Saint George). *(Note: Before names starting with a vowel, it stays **Sant**: Sant Antoni).*
 
 ### 3. Superlatives (*El superlatiu*)
