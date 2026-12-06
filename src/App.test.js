@@ -323,3 +323,16 @@ it('sends a review opened without its sentences back to the module', async () =>
   await renderApp(null, '/modules/verbs/review/translate');
   expect(screen.getByRole('heading', { name: 'Verbs' })).toBeInTheDocument();
 });
+
+it('shows the personal calendar at /calendari', async () => {
+  await renderApp(null, '/calendari');
+  expect(screen.getByRole('heading', { name: 'Calendari Personal en Català' })).toBeInTheDocument();
+  expect(screen.getByText("Cap d'Any")).toBeInTheDocument();
+});
+
+it('links every page to MJClifford.com in a new tab', async () => {
+  await renderApp();
+  const link = screen.getByRole('link', { name: 'MJClifford.com' });
+  expect(link).toHaveAttribute('href', 'https://mjclifford.com');
+  expect(link).toHaveAttribute('target', '_blank');
+});

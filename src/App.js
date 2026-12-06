@@ -7,7 +7,9 @@ import guides, { LEVELS, practiceKey } from './guides';
 import { loadProgress, saveResult } from './utils/progress';
 import { cardsIn, lessonCompletionTimes } from './utils/review';
 import { createReviewStore } from './utils/reviewStore';
-import { createSupabaseClient } from './utils/supabase';
+// Supabase is switched off for now: progress stays in this browser's localStorage. To reconnect,
+// uncomment this import and the createSupabaseClient() call in App below.
+// import { createSupabaseClient } from './utils/supabase';
 import LessonList, { ModuleList } from './components/LessonList';
 import LessonScreen from './components/LessonScreen';
 import CompletedLessons, { MIXED_ROUND_SIZE } from './components/CompletedLessons';
@@ -15,6 +17,8 @@ import PracticeSession from './components/PracticeSession';
 import Results from './components/Results';
 import GuideList from './components/GuideList';
 import GuideScreen, { GUIDE_ROUND_SIZE } from './components/GuideScreen';
+import Calendar from './components/Calendar';
+import Footer from './components/Footer';
 
 const exercisesById = new Map(lessons.flatMap((lesson) => lesson.exercises).map((e) => [e.id, e]));
 const exerciseIdsBySection = new Map(
@@ -34,6 +38,7 @@ const MODES = ['translate', 'listen', 'speak'];
 //   /guides                                   the Grammar Guide's list of guides
 //   /guides/:guideId?level=A2                 one grammar guide, with its practice set to a level
 //   /guides/:guideId/practice/:level/:mode    a random selection of a guide's sentences at a level
+//   /calendari                                a personal calendar; nothing links to it
 // where mode is 'translate', 'listen' or 'speak'. A round's results replace it at the same URL.
 export const paths = {
   home: () => '/',
@@ -326,7 +331,8 @@ function GuideRound({ setProgress }) {
 function App({ client }) {
   const [progress, setProgress] = useState(loadProgress);
   const [store] = useState(() =>
-    createReviewStore({ client: client === undefined ? createSupabaseClient() : client })
+    // createReviewStore({ client: client === undefined ? createSupabaseClient() : client })
+    createReviewStore({ client: client === undefined ? null : client })
   );
   const { cards, rounds, status } = useSyncExternalStore(store.subscribe, store.getSnapshot);
   const now = useNow();
@@ -379,7 +385,10 @@ function App({ client }) {
           path="modules/:sectionId/completed/:mode"
           element={<MixedRound key={location.key} store={store} completedAt={completedAt} />}
         />
+        <Route path="calendari" element={<Calendar />} />
       </Routes>
+
+      <Footer />
     </div>
   );
 }

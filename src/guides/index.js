@@ -36,6 +36,7 @@ function preparePractice(guideId, practice) {
   );
 }
 
+// list of guides
 const guides = [
   { id: 'nouns', icon: '📦', title: 'Nouns and articles', url: nouns, practice: nounsPractice },
   { id: 'pronouns', icon: '👉', title: 'Pronouns', url: pronouns, practice: pronounsPractice },
