@@ -10,6 +10,7 @@ import adjectives from './3_catalan_adjectives_guide_a1_b1.md';
 import adverbs from './4_catalan_adverbs_guide_a1_b1.md';
 import verbs from './5_catalan_verbs_guide_a1_b1.md';
 
+// list of guides
 const guides = [
   { id: 'nouns', icon: '📦', title: 'Nouns and articles', url: nouns },
   { id: 'pronouns', icon: '👉', title: 'Pronouns', url: pronouns },
