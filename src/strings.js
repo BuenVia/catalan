@@ -7,6 +7,7 @@ const strings = {
   lessonCount: (n) => `${n} lessons`,
   practised: (n, total) => `${n} of ${total} practised`,
   back: '← Back',
+  poweredBy: 'Powered by',
   exit: 'Leave practice',
   listenTo: (text) => `Listen to “${text}”`,
 

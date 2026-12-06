@@ -63,6 +63,20 @@ button:disabled {
   flex-direction: column;
 }
 
+/* Footer: pushed to the bottom of the page when the content is short. */
+
+.app-footer {
+  margin-top: auto;
+  padding: 24px 16px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.app-footer a {
+  color: var(--accent);
+}
+
 /* Header */
 
 .app-header {

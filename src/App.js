@@ -6,7 +6,9 @@ import guides from './guides';
 import { loadProgress, saveResult } from './utils/progress';
 import { cardsIn, lessonCompletionTimes } from './utils/review';
 import { createReviewStore } from './utils/reviewStore';
-import { createSupabaseClient } from './utils/supabase';
+// Supabase is switched off for now: progress stays in this browser's localStorage. To reconnect,
+// uncomment this import and the createSupabaseClient() call in App below.
+// import { createSupabaseClient } from './utils/supabase';
 import LessonList, { ModuleList } from './components/LessonList';
 import LessonScreen from './components/LessonScreen';
 import CompletedLessons, { MIXED_ROUND_SIZE } from './components/CompletedLessons';
@@ -14,6 +16,7 @@ import PracticeSession from './components/PracticeSession';
 import Results from './components/Results';
 import GuideList from './components/GuideList';
 import GuideScreen from './components/GuideScreen';
+import Footer from './components/Footer';
 
 const exercisesById = new Map(lessons.flatMap((lesson) => lesson.exercises).map((e) => [e.id, e]));
 const exerciseIdsBySection = new Map(
@@ -48,7 +51,8 @@ function App({ client }) {
   const [screen, setScreen] = useState({ name: 'home' });
   const [progress, setProgress] = useState(loadProgress);
   const [store] = useState(() =>
-    createReviewStore({ client: client === undefined ? createSupabaseClient() : client })
+    // createReviewStore({ client: client === undefined ? createSupabaseClient() : client })
+    createReviewStore({ client: client === undefined ? null : client })
   );
   const { cards, rounds, status } = useSyncExternalStore(store.subscribe, store.getSnapshot);
   const now = useNow();
@@ -205,6 +209,8 @@ function App({ client }) {
           onBack={current.back}
         />
       )}
+
+      <Footer />
     </div>
   );
 }
