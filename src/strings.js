@@ -23,6 +23,7 @@ const strings = {
   sentencesHeading: 'Sentences',
 
   sentenceOf: (n, total) => `Sentence ${n} of ${total}`,
+  sentenceOfIn: (n, total, concept) => `Sentence ${n} of ${total} · ${concept}`,
   instructions: {
     translate: 'Translate into Catalan',
     listen: 'Write what you hear',
@@ -89,6 +90,16 @@ const strings = {
   guideLoading: 'Loading the guide…',
   guideFailed: 'Couldn’t load this guide. Check your connection and try again.',
   tryAgain: 'Try again',
+
+  guidePractice: 'Practise',
+  guidePracticeLevel: 'Level',
+  guidePracticeCount: (n, total) => `${n} random sentences from ${total}`,
+  guideModes: {
+    translate: 'Read Spanish, write Catalan',
+    listen: 'Hear Catalan, transcribe it',
+    speak: 'Read Spanish, say it in Catalan',
+  },
+  backToGuide: 'Back to the guide',
 };
 
 export default strings;

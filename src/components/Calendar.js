@@ -1,5 +1,3 @@
-import Footer from './Footer';
-
 // A personal calendar of dates in Catalan, shown at /calendari. Nothing links to it: it's opened by
 // its URL. Styled like a grammar guide.
 const events = [
@@ -31,29 +29,26 @@ const events = [
 
 export default function Calendar() {
   return (
-    <div className="app">
-      <main className="page">
-        <article className="guide" lang="ca">
-          <h1>Calendari Personal en Català</h1>
-          <table>
-            <thead>
-              <tr>
-                <th>Dia</th>
-                <th>Esdeveniment</th>
+    <main className="page">
+      <article className="guide" lang="ca">
+        <h1>Calendari Personal en Català</h1>
+        <table>
+          <thead>
+            <tr>
+              <th>Dia</th>
+              <th>Esdeveniment</th>
+            </tr>
+          </thead>
+          <tbody>
+            {events.map(([day, event]) => (
+              <tr key={day}>
+                <td><strong>{day}</strong></td>
+                <td>{event}</td>
               </tr>
-            </thead>
-            <tbody>
-              {events.map(([day, event]) => (
-                <tr key={day}>
-                  <td><strong>{day}</strong></td>
-                  <td>{event}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </article>
-      </main>
-      <Footer />
-    </div>
+            ))}
+          </tbody>
+        </table>
+      </article>
+    </main>
   );
 }

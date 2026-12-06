@@ -97,7 +97,8 @@ Used when the subject performs an action on themselves (e.g., *rentar-se* - to w
 * *Jo **em** llevo a les set.* (I get up at seven.)
 * *Ella **s'**afaita les cames.* (She shaves her legs.)
 * *Heu de rentar-**vos** les mans.* (You all have to wash your hands.)
-* *Seu**'t** aquí!* (Sit down here!)
+* *Asseu-**te** aquí!* (Sit down here! — *the verb ends in -u, so the full form*)
+* *Renta**'t** les mans!* (Wash your hands!)
 
 ### 3. Direct Object Pronouns (*Complement Directe - CD*)
 
@@ -169,8 +170,8 @@ At the B1 level, you unlock the most distinctive features of Catalan: the pronou
    * *El llibre és sobre la taula?* $\rightarrow$ *Sí, **hi** és.* (Is the book on the table? Yes, it is there.)
 2. **Prepositional phrases introduced by *a, en, amb, per*** required by a verb (e.g., *pensar en, jugar a, comptar amb*).
    * *Penses en les vacances?* $\rightarrow$ *Sí, **hi** penso sovint.* (Do you think about vacation? Yes, I think about it often.)
-3. **Adverbs or complements of manner** (how something is done).
-   * *Camina molt a poc a poc.* $\rightarrow$ ***Hi** camina molt.* (He walks very slowly. $\rightarrow$ He walks like that.)
+3. **Complements describing the subject's state** with verbs other than *ser, estar, semblar* (which take *ho*).
+   * *La Marta va arribar cansada?* $\rightarrow$ *Sí, **hi** va arribar.* (Did Marta arrive tired? Yes, she arrived like that.)
 4. **With verbs of perception** (*veure, sentir*) to mean "can see / can hear".
    * *No **hi** veig bé sense ulleres.* (I can't see well without glasses.)
 

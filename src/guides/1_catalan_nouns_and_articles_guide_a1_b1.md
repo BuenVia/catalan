@@ -54,11 +54,11 @@ Used when referring to a specific noun ("the").
 In the singular, both **el** and **la** contract to **l'** before a noun starting with a vowel or a silent **h**.
 * *el home* $\rightarrow$ **l'home** (the man)
 * *la escola* $\rightarrow$ **l'escola** (the school)
-* *la universitat* $\rightarrow$ **l'universitat** (the university)
 
 > **Crucial Exception for Feminine Nouns:** **la** does **NOT** apostrophize before feminine nouns starting with an **unstressed *i* or *u*** (or *hi-*, *hu-*).
 > * **la** història (the history) — *unstressed 'i'*
 > * **la** unitat (the unit) — *unstressed 'u'*
+> * **la** universitat (the university) — *unstressed 'u'*
 > * **l'**illa (the island) — *stressed 'i', so it DOES apostrophize!*
 
 ---
@@ -155,10 +155,10 @@ A classic B1 milestone is mastering homonyms whose definitions depend entirely o
 | **el clau** | nail (hardware) | **la clau** | key |
 | **el còlera** | cholera (disease) | **la còlera** | anger, wrath |
 | **el cometa** | comet | **la cometa** | kite |
-| **el editorial** | editorial (newspaper article) | **l'editorial** | publishing house |
+| **l'editorial** (masc.) | editorial (newspaper article) | **l'editorial** (fem.) | publishing house |
 | **el fi** | purpose, goal | **la fi** | the end (of a story, time) |
 | **el llum** | lamp, light fixture | **la llum** | light (illumination, electricity) |
-| **el ordre** | order (arrangement, sequence) | **l'ordre** | command, religious order |
+| **l'ordre** (masc.) | order (arrangement, sequence) | **l'ordre** (fem.) | command, religious order |
 | **el planeta** | planet | **la planeta** | destiny, fortune |
 | **el pols** | pulse (heartbeat) | **la pols** | dust |
 | **el salut** | greeting, salute | **la salut** | health |
@@ -169,7 +169,6 @@ A classic B1 milestone is mastering homonyms whose definitions depend entirely o
 ### 4. Nouns of Ambiguous or Epicene Gender
 * **Ambiguous gender:** A few nouns can be used as either masculine or feminine without changing their meaning, though one form is often preferred regionally.
   * *el mar* / *la mar* (the sea) — *Both are very common; "la mar" is often more poetic or maritime.*
-  * *el sucre* / *la sucre* (sugar) — *"El sucre" is standard.*
   * *el marge* / *la marge* (margin/riverbank) — *"El marge" is standard.*
 * **Epicene nouns:** Nouns with a fixed grammatical gender that refer to both biological sexes. To specify sex, add *mascle* (male) or *femella* (female).
   * *la persona* (the person — always feminine, even when referring to a man).
