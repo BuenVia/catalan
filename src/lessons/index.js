@@ -15,8 +15,13 @@
 //                The first option of each group forms the model answer: "{|Jo }sóc" shows "Sóc"
 //                but also accepts "Jo sóc". `alsoAccepted` lists rewordings groups can't express.
 //                See src/utils/answers.js.
+//   conjugation  verb lessons only: { verb, present }, the infinitive and its six present-tense
+//                forms in the order of PRONOUNS, with {a|b} adding an older spelling that's
+//                also accepted. It gives the lesson a `drill`: six exercises prompting the pronoun
+//                and the infinitive, answered with the form, with or without the pronoun. Drill
+//                answers only keep a best score: they aren't reviewed.
 
-import { prepareExercise } from '../utils/answers';
+import { expand, prepareExercise } from '../utils/answers';
 import greetings from './grammar/01-greetings-and-introductions';
 import serAndEstar from './grammar/02-ser-and-estar';
 import articles from './grammar/03-articles-and-gender';
@@ -63,7 +68,28 @@ import parlar from './verbs/18-parlar';
 import portar from './verbs/19-portar';
 import trobar from './verbs/20-trobar';
 
-const prepare = (lesson) => ({ ...lesson, exercises: lesson.exercises.map(prepareExercise) });
+export const PRONOUNS = ['jo', 'tu', 'ell/ella', 'nosaltres', 'vosaltres', 'ells/elles'];
+
+// A verb's six present-tense forms as exercises. The model answer keeps the pronoun as the table
+// writes it ("ell/ella és"); answers may give either pronoun ("ella és") or none ("és").
+function conjugationDrill(lesson) {
+  const { verb, present } = lesson.conjugation;
+  return present.map((form, i) => ({
+    ...prepareExercise({
+      id: `${lesson.id}-present-${i + 1}`,
+      prompt: `${PRONOUNS[i]} + ${verb}`,
+      pattern: `{${PRONOUNS[i].replace('/', '|')}} ${form}`,
+      alsoAccepted: [form],
+    }),
+    answer: `${PRONOUNS[i]} ${expand(form)[0]}`,
+  }));
+}
+
+const prepare = (lesson) => ({
+  ...lesson,
+  exercises: lesson.exercises.map(prepareExercise),
+  ...(lesson.conjugation && { drill: conjugationDrill(lesson) }),
+});
 
 export const sections = [
   {

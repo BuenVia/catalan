@@ -4,6 +4,7 @@ const lesson = {
   title: 'Portar: to bring, to carry, to wear',
   level: 'A1',
   category: 'Regular -ar',
+  conjugation: { verb: 'portar', present: ['porto', 'portes', 'porta', 'portem', 'porteu', 'porten'] },
   explanation: `
 **Portar** means "to bring", "to carry" or "to take" someone somewhere. It's also "to wear".
 

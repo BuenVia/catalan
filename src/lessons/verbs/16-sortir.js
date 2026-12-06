@@ -4,6 +4,7 @@ const lesson = {
   title: 'Sortir: to go out, to leave',
   level: 'A1',
   category: 'Irregular',
+  conjugation: { verb: 'sortir', present: ['surto', 'surts', 'surt', 'sortim', 'sortiu', 'surten'] },
   explanation: `
 **Sortir** means "to go out" or "to leave". Trains and buses **surten**, and so does the sun.
 

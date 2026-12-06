@@ -4,6 +4,7 @@ const lesson = {
   title: 'Passar: to pass, to happen, to spend',
   level: 'A1',
   category: 'Regular -ar',
+  conjugation: { verb: 'passar', present: ['passo', 'passes', 'passa', 'passem', 'passeu', 'passen'] },
   explanation: `
 **Passar** has several everyday meanings: to pass or go by, to spend time, and to happen.
 

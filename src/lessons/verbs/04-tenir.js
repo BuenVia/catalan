@@ -4,6 +4,7 @@ const lesson = {
   title: 'Tenir: to have',
   level: 'A1',
   category: 'Irregular',
+  conjugation: { verb: 'tenir', present: ['tinc', 'tens', 'té', 'tenim', 'teniu', 'tenen'] },
   explanation: `
 **Tenir** means "to have": things, family, time, age, and many feelings English expresses with "to be".
 

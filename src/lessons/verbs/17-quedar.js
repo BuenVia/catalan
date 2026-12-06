@@ -4,6 +4,7 @@ const lesson = {
   title: 'Quedar: to meet up, to be left, to stay',
   level: 'A1',
   category: 'Regular -ar',
+  conjugation: { verb: 'quedar', present: ['quedo', 'quedes', 'queda', 'quedem', 'quedeu', 'queden'] },
   explanation: `
 **Quedar** has several everyday meanings: arranging to meet, what's left, where something is and how clothes fit. **Quedar-se** means "to stay".
 

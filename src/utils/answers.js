@@ -6,6 +6,8 @@
 // that groups can't express, such as moving a word to the other end of the sentence.
 
 export const MODES = ['translate', 'listen', 'speak'];
+// A verb lesson's fourth mode: given a pronoun and an infinitive, write the present-tense form.
+export const CONJUGATE = 'conjugate';
 
 // The verdicts. Only CORRECT scores a point: an answer that is right apart from its accents is
 // still marked wrong, but the learner is told that only the accents differ.
@@ -122,10 +124,10 @@ export function checkSpoken(exercise, heard) {
   return heard.some((guess) => accepted.has(spoken(guess))) ? CORRECT : WRONG;
 }
 
-// Translating accepts any listed wording; transcribing must match what was actually said.
+// Transcribing must match what was actually said; translating and conjugating accept any listed wording.
 export function checkAnswer(exercise, typed, mode) {
   if (mode === 'speak') return checkSpoken(exercise, [typed]);
-  const accepted = mode === 'translate' ? exercise.wordings.map(normalize) : [normalize(exercise.answer)];
+  const accepted = mode === 'listen' ? [normalize(exercise.answer)] : exercise.wordings.map(normalize);
   const given = normalize(typed);
   if (accepted.includes(given)) return CORRECT;
   if (accepted.some((a) => stripAccents(a) === stripAccents(given))) return ACCENTS_ONLY;

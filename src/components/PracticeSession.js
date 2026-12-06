@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import t from '../strings';
-import { ACCENTS_ONLY, CORRECT, checkAnswer, checkSpoken } from '../utils/answers';
+import { ACCENTS_ONLY, CONJUGATE, CORRECT, checkAnswer, checkSpoken } from '../utils/answers';
 import { shuffle } from '../utils/shuffle';
 import { playCatalan } from '../utils/speech';
 import TextAnswer from './exercises/TextAnswer';
@@ -13,6 +13,7 @@ import SpeakPrompt from './exercises/SpeakPrompt';
 //   translate  read the English, type the Catalan (any accepted wording passes)
 //   listen     hear the Catalan, type exactly what was said
 //   speak      read the English, say the Catalan (any accepted wording passes)
+//   conjugate  read a pronoun and an infinitive (a verb lesson's `drill`), type the verb form
 // The Grammar Guide's sentences are prompted in Spanish instead of English, and name the part of
 // the guide they practise (`concept`).
 export default function PracticeSession({
@@ -36,8 +37,9 @@ export default function PracticeSession({
   const total = queue.length;
   const exercise = queue[position];
   const isLast = position + 1 === total;
-  const prompt = exercise.spanish ?? exercise.english;
-  const promptLang = exercise.spanish ? 'es' : 'en';
+  // A drill's `prompt` is already Catalan.
+  const prompt = exercise.prompt ?? exercise.spanish ?? exercise.english;
+  const promptLang = exercise.prompt ? 'ca' : exercise.spanish ? 'es' : 'en';
   const canSubmit = mode === 'speak' ? heard.length > 0 : Boolean(value.trim());
 
   useEffect(() => {
@@ -88,7 +90,11 @@ export default function PracticeSession({
 
       <div className="session-body" key={exercise.id}>
         <p className="lesson-number">
-          {exercise.concept ? t.sentenceOfIn(position + 1, total, exercise.concept) : t.sentenceOf(position + 1, total)}
+          {mode === CONJUGATE
+            ? t.formOf(position + 1, total)
+            : exercise.concept
+              ? t.sentenceOfIn(position + 1, total, exercise.concept)
+              : t.sentenceOf(position + 1, total)}
         </p>
         <h2 className="instruction">{t.instructions[mode]}</h2>
 
@@ -128,7 +134,7 @@ export default function PracticeSession({
         )}
         {verdict ? (
           <button ref={nextRef} type="submit" className="primary-button">
-            {isLast ? t.seeResults : t.nextSentence}
+            {isLast ? t.seeResults : mode === CONJUGATE ? t.nextForm : t.nextSentence}
           </button>
         ) : (
           <button type="submit" className="primary-button" disabled={!canSubmit}>{t.submit}</button>

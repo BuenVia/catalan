@@ -4,6 +4,7 @@ const lesson = {
   title: 'Haver: hi ha and haver de',
   level: 'A1',
   category: 'Irregular',
+  conjugation: { verb: 'haver', present: ['he', 'has', 'ha', 'hem', 'heu', 'han'] },
   explanation: `
 **Haver** is one of the most common verbs because it forms past tenses. In the present, you'll use it in two ways: **hi ha** (there is, there are) and **haver de** (to have to).
 

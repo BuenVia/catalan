@@ -4,6 +4,7 @@ const lesson = {
   title: 'Dir: to say, to tell',
   level: 'A1',
   category: 'Irregular',
+  conjugation: { verb: 'dir', present: ['dic', 'dius', 'diu', 'diem', 'dieu', 'diuen'] },
   explanation: `
 **Dir** means "to say" or "to tell". With **es** it gives names (**dir-se**), and **voler dir** means "to mean".
 

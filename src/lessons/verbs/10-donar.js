@@ -4,6 +4,7 @@ const lesson = {
   title: 'Donar: to give',
   level: 'A1',
   category: 'Regular -ar',
+  conjugation: { verb: 'donar', present: ['dono', 'dones', '{dona|dóna}', 'donem', 'doneu', 'donen'] },
   explanation: `
 **Donar** means "to give". It's a regular **-ar** verb, and it appears in some everyday expressions.
 

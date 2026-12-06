@@ -4,6 +4,7 @@ const lesson = {
   title: 'Poder: can, to be able to',
   level: 'A1',
   category: 'Irregular',
+  conjugation: { verb: 'poder', present: ['puc', 'pots', 'pot', 'podem', 'podeu', 'poden'] },
   explanation: `
 **Poder** + infinitive means "can": being able to, being allowed to, and asking for things politely.
 

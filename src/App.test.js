@@ -87,6 +87,38 @@ it('shows a lesson explanation, practice buttons and sentence list, and runs a r
   expect(screen.getByRole('button', { name: /Read English, write Catalan · ✓ 14\/15/ })).toBeInTheDocument();
 });
 
+it('practises a verb’s six present-tense forms on their own, without reviewing them', async () => {
+  const client = fakeClient();
+  await renderApp(client, '/lessons/ca-verb-lesson-01');
+  fireEvent.click(screen.getByRole('button', { name: 'Conjugate the verb on its own' }));
+
+  const ser = lessons.find((l) => l.id === 'ca-verb-lesson-01');
+  const byPrompt = Object.fromEntries(ser.drill.map((e) => [e.prompt, e.answer.split(' ')[1]]));
+  for (let i = 0; i < 6; i++) {
+    expect(screen.getByText(`Form ${i + 1} of 6`)).toBeInTheDocument();
+    const prompt = screen.getByText((_, el) => el.classList.contains('prompt')).textContent;
+    fireEvent.change(screen.getByPlaceholderText('Your answer in Catalan'), {
+      target: { value: i === 0 ? 'wrong' : byPrompt[prompt] },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
+    expect(screen.getByText(i === 0 ? '✗ Incorrect' : '✓ Correct')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: i === 5 ? 'See results' : 'Next form' }));
+  }
+  await act(async () => {});
+
+  expect(screen.getByText('5 / 6')).toBeInTheDocument();
+  expect(screen.getByText('forms correct')).toBeInTheDocument();
+  expect(client.uploadedCards).toEqual([]);
+  expect(client.uploadedRounds).toEqual([]);
+  fireEvent.click(screen.getByRole('button', { name: 'Back to lesson' }));
+  expect(screen.getByRole('button', { name: /Conjugate the verb on its own · ✓ 5\/6/ })).toBeInTheDocument();
+});
+
+it('offers conjugation only in verb lessons', async () => {
+  await renderApp(null, '/lessons/ca-a1-lesson-01');
+  expect(screen.queryByRole('button', { name: /Conjugate/ })).not.toBeInTheDocument();
+});
+
 it('asks the sentences in a shuffled order, each exactly once', async () => {
   // With Math.random() always 0, the shuffle gives a fixed order that differs from the lesson's.
   const random = jest.spyOn(Math, 'random').mockReturnValue(0);

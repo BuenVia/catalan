@@ -1,5 +1,5 @@
-import { ACCENTS_ONLY, CORRECT, MODES, WRONG, checkAnswer, checkSpoken, prepareExercise } from './answers';
-import lessons from '../lessons';
+import { ACCENTS_ONLY, CONJUGATE, CORRECT, MODES, WRONG, checkAnswer, checkSpoken, prepareExercise } from './answers';
+import lessons, { PRONOUNS, sections } from '../lessons';
 
 // Ported from BarceLang's ExerciseTest.kt.
 const make = (pattern, ...alsoAccepted) => prepareExercise({ id: 'test', english: '', pattern, alsoAccepted });
@@ -114,5 +114,50 @@ describe('lesson data', () => {
     expect(new Set(lessonIds).size).toBe(lessonIds.length);
     const exerciseIds = lessons.flatMap((l) => l.exercises.map((e) => e.id));
     expect(new Set(exerciseIds).size).toBe(exerciseIds.length);
+  });
+});
+
+describe('conjugation drills', () => {
+  const verbLessons = sections.find((s) => s.id === 'verbs').lessons;
+  const ser = verbLessons.find((l) => l.conjugation.verb === 'ser');
+  const form = (lesson, pronoun) => lesson.drill[PRONOUNS.indexOf(pronoun)];
+
+  it('gives every verb lesson, and only those, six forms prompted by pronoun and infinitive', () => {
+    for (const lesson of lessons) expect(Boolean(lesson.drill)).toBe(verbLessons.includes(lesson));
+    for (const lesson of verbLessons) {
+      expect(lesson.drill.map((e) => e.prompt)).toEqual(PRONOUNS.map((p) => `${p} + ${lesson.conjugation.verb}`));
+    }
+    expect(form(ser, 'ell/ella')).toMatchObject({ prompt: 'ell/ella + ser', answer: 'ell/ella és' });
+  });
+
+  it('matches the table in each lesson’s explanation', () => {
+    for (const lesson of verbLessons) {
+      const table = lesson.explanation.split('## Present tense\n')[1].split('\n').slice(0, 6);
+      expect(table.map((line) => line.replace(/^\|\s+/, '').replace(/\s+/, ' '))).toEqual(
+        lesson.drill.map((e) => e.answer)
+      );
+    }
+  });
+
+  it('accepts the form with or without a pronoun, and older spellings', () => {
+    for (const lesson of verbLessons) {
+      for (const e of lesson.drill) {
+        const bare = e.answer.split(' ')[1];
+        for (const typed of [bare, `${e.answer.split(' ')[0].split('/')[0]} ${bare}`]) {
+          expect([e.prompt, typed, checkAnswer(e, typed, CONJUGATE)]).toEqual([e.prompt, typed, CORRECT]);
+        }
+      }
+    }
+    const ell = form(ser, 'ell/ella');
+    expect(checkAnswer(ell, 'Ella és', CONJUGATE)).toBe(CORRECT);
+    expect(checkAnswer(ell, 'es', CONJUGATE)).toBe(ACCENTS_ONLY);
+    expect(checkAnswer(ell, 'som', CONJUGATE)).toBe(WRONG);
+    expect(checkAnswer(form(ser, 'jo'), 'sóc', CONJUGATE)).toBe(CORRECT);
+    expect(checkAnswer(form(ser, 'jo'), 'tu soc', CONJUGATE)).toBe(WRONG);
+  });
+
+  it('has unique ids, apart from every sentence', () => {
+    const ids = lessons.flatMap((l) => [...l.exercises, ...(l.drill ?? [])].map((e) => e.id));
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });

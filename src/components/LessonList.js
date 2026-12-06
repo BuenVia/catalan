@@ -1,5 +1,5 @@
 import t from '../strings';
-import { MODES } from '../utils/answers';
+import { CONJUGATE, MODES } from '../utils/answers';
 import ReviewPanel from './ReviewPanel';
 
 // A date in the browser's own format, such as "6 Nov 2026".
@@ -81,7 +81,7 @@ export default function LessonList({
 
         <ul className="lesson-list">
           {section.lessons.map((lesson, index) => {
-            const results = MODES.filter((mode) => progress[lesson.id]?.[mode]);
+            const results = [...MODES, CONJUGATE].filter((mode) => progress[lesson.id]?.[mode]);
             const completed = completedAt.get(lesson.id);
             return (
               <li key={lesson.id}>

@@ -1,10 +1,11 @@
 import t from '../strings';
-import { MODES } from '../utils/answers';
+import { CONJUGATE, MODES } from '../utils/answers';
 import { canRecognizeSpeech } from '../utils/recognition';
 import { speak } from '../utils/speech';
 import Markdown from './Markdown';
 
-// The explanation, then a button per practice mode, then every sentence with its English.
+// The explanation, then a button per practice mode (plus conjugating the verb alone, for a verb
+// lesson), then every sentence with its English.
 export default function LessonScreen({ lesson, progress, onPractise, onBack }) {
   const modes = MODES.filter((mode) => mode !== 'speak' || canRecognizeSpeech);
   return (
@@ -33,6 +34,14 @@ export default function LessonScreen({ lesson, progress, onPractise, onBack }) {
             </button>
           );
         })}
+        {lesson.drill && (
+          <button type="button" className="secondary-button" onClick={() => onPractise(CONJUGATE)}>
+            {t.conjugateMode}
+            {progress?.[CONJUGATE] && (
+              <span className="mode-best"> · ✓ {t.best(progress[CONJUGATE].correct, progress[CONJUGATE].total)}</span>
+            )}
+          </button>
+        )}
         {!canRecognizeSpeech && <p className="note">{t.noRecognition}</p>}
       </section>
 

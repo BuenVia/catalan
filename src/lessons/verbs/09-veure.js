@@ -4,6 +4,7 @@ const lesson = {
   title: 'Veure: to see',
   level: 'A1',
   category: 'Irregular',
+  conjugation: { verb: 'veure', present: ['veig', 'veus', 'veu', 'veiem', 'veieu', 'veuen'] },
   explanation: `
 **Veure** means "to see", and also "to watch" a film or the television.
 
