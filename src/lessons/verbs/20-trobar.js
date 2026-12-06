@@ -4,6 +4,7 @@ const lesson = {
   title: 'Trobar: to find',
   level: 'A1',
   category: 'Regular -ar',
+  conjugation: { verb: 'trobar', present: ['trobo', 'trobes', 'troba', 'trobem', 'trobeu', 'troben'] },
   explanation: `
 **Trobar** means "to find", and also "to think" when you give an opinion. **Trobar-se** means "to meet" or "to feel".
 

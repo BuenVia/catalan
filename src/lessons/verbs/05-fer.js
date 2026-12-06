@@ -4,6 +4,7 @@ const lesson = {
   title: 'Fer: to do, to make',
   level: 'A1',
   category: 'Irregular',
+  conjugation: { verb: 'fer', present: ['faig', 'fas', 'fa', 'fem', 'feu', 'fan'] },
   explanation: `
 **Fer** means both "to do" and "to make", and it's also how Catalan talks about the weather and about time gone by.
 

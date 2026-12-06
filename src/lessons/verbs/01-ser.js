@@ -4,6 +4,7 @@ const lesson = {
   title: 'Ser: to be',
   level: 'A1',
   category: 'Irregular',
+  conjugation: { verb: 'ser', present: ['{soc|sóc}', 'ets', 'és', 'som', 'sou', 'són'] },
   explanation: `
 **Ser** says what something or someone is: identity, origin, job, character, the time and the day.
 

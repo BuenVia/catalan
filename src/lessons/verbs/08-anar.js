@@ -4,6 +4,7 @@ const lesson = {
   title: 'Anar: to go',
   level: 'A1',
   category: 'Irregular',
+  conjugation: { verb: 'anar', present: ['vaig', 'vas', 'va', 'anem', 'aneu', 'van'] },
   explanation: `
 **Anar** means "to go". It's also how Catalan asks how things are going.
 

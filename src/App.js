@@ -4,6 +4,7 @@ import './App.css';
 import t from './strings';
 import lessons, { sections, sectionOf } from './lessons';
 import guides, { LEVELS, practiceKey } from './guides';
+import { CONJUGATE } from './utils/answers';
 import { loadProgress, saveResult } from './utils/progress';
 import { cardsIn, lessonCompletionTimes } from './utils/review';
 import { createReviewStore } from './utils/reviewStore';
@@ -35,6 +36,7 @@ const MODES = ['translate', 'listen', 'speak'];
 //                                             when the review starts and passed as location state
 //   /lessons/:lessonId                        a lesson
 //   /lessons/:lessonId/practice/:mode         a round of a lesson's sentences
+//   /lessons/:lessonId/practice/conjugate     a verb lesson's six present-tense forms, on their own
 //   /guides                                   the Grammar Guide's list of guides
 //   /guides/:guideId?level=A2                 one grammar guide, with its practice set to a level
 //   /guides/:guideId/practice/:level/:mode    a random selection of a guide's sentences at a level
@@ -186,6 +188,7 @@ function Round({
   roundSize,
   mode,
   modeLabels,
+  scoreLabel,
   title,
   backLabel,
   backTo,
@@ -207,6 +210,7 @@ function Round({
           title={title}
           mode={mode}
           modeLabels={modeLabels}
+          scoreLabel={scoreLabel}
           correct={result.correct}
           total={result.total}
           onRetry={
@@ -246,6 +250,22 @@ function LessonRound({ store, setProgress }) {
   const { lessonId, mode } = useParams();
   const lesson = lessons.find((l) => l.id === lessonId);
   if (!lesson) return <Navigate to={paths.home()} replace />;
+  // Conjugating keeps a best score, but its forms aren't reviewed and don't complete the lesson.
+  if (mode === CONJUGATE && lesson.drill) {
+    return (
+      <Round
+        exercises={lesson.drill}
+        mode={mode}
+        modeLabels={t.conjugateModeLabels}
+        scoreLabel={t.formsCorrect}
+        title={lesson.title}
+        backLabel={t.backToLesson}
+        backTo={paths.lesson(lesson.id)}
+        retry
+        onResult={({ correct, total }) => setProgress(saveResult(lesson.id, mode, correct, total))}
+      />
+    );
+  }
   if (!MODES.includes(mode)) return <Navigate to={paths.lesson(lesson.id)} replace />;
   return (
     <Round

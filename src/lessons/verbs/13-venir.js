@@ -4,6 +4,7 @@ const lesson = {
   title: 'Venir: to come',
   level: 'A1',
   category: 'Irregular',
+  conjugation: { verb: 'venir', present: ['vinc', '{vens|véns}', 've', 'venim', 'veniu', '{venen|vénen}'] },
   explanation: `
 **Venir** means "to come": moving towards where the speaker is.
 

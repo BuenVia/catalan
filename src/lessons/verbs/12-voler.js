@@ -4,6 +4,7 @@ const lesson = {
   title: 'Voler: to want',
   level: 'A1',
   category: 'Irregular',
+  conjugation: { verb: 'voler', present: ['vull', 'vols', 'vol', 'volem', 'voleu', 'volen'] },
   explanation: `
 **Voler** means "to want". Its polite form **voldria** means "I'd like".
 

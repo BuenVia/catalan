@@ -4,6 +4,7 @@ const lesson = {
   title: 'Posar: to put',
   level: 'A1',
   category: 'Regular -ar',
+  conjugation: { verb: 'posar', present: ['poso', 'poses', 'posa', 'posem', 'poseu', 'posen'] },
   explanation: `
 **Posar** means "to put". With **em**, **et**, **es**... it means putting something on yourself, or becoming.
 

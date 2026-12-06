@@ -4,6 +4,7 @@ const lesson = {
   title: 'Parlar: to speak, to talk',
   level: 'A1',
   category: 'Regular -ar',
+  conjugation: { verb: 'parlar', present: ['parlo', 'parles', 'parla', 'parlem', 'parleu', 'parlen'] },
   explanation: `
 **Parlar** means "to speak" or "to talk". It's the model for regular **-ar** verbs, the biggest group.
 

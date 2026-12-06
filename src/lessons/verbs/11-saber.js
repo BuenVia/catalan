@@ -4,6 +4,7 @@ const lesson = {
   title: 'Saber: to know',
   level: 'A1',
   category: 'Irregular',
+  conjugation: { verb: 'saber', present: ['sé', 'saps', 'sap', 'sabem', 'sabeu', 'saben'] },
   explanation: `
 **Saber** means "to know" a fact, or "can" for a skill you've learned. It also means "to taste".
 

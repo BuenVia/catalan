@@ -4,6 +4,7 @@ const lesson = {
   title: 'Estar: to be (how and where)',
   level: 'A1',
   category: 'Irregular',
+  conjugation: { verb: 'estar', present: ['estic', 'estàs', 'està', 'estem', 'esteu', 'estan'] },
   explanation: `
 **Estar** says how someone or something is right now, and where people and things are.
 
