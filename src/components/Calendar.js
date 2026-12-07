@@ -17,7 +17,7 @@ const events = [
   ['10 de juliol', "L'aniversari de la meva dona"],
   ['24 de juliol', "El primer aniversari d'haver-me mudat a Espanya (a Madrid, 2016)"],
   ['25 de juliol', 'El meu aniversari'],
-  ["Agost", "M'agrada viatjar a Estats Units per a veure amics"],
+  ["Agost", "M'agrada viatjar a Estats Units per a visitar amics"],
   ['1 de setembre', "L'aniversari de la meva cunyada (la dona del meu germà)"],
   ['5 de setembre', "L'aniversari de la meva mare"],
   ["23 de setembre", "Comença la tardor"],
