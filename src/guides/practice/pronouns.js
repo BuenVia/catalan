@@ -1,5 +1,6 @@
 // Practice sentences for the Pronouns guide, one list per level, each grouped by the guide's
-// sections. A sentence is [spanish, pattern, alsoAccepted?]: `pattern` and `alsoAccepted` work as
+// sections. A concept's `heading` is how its section's heading in the guide starts, ignoring
+// emphasis, so the guide can show just that section while it's practised. A sentence is [spanish, pattern, alsoAccepted?]: `pattern` and `alsoAccepted` work as
 // in the lessons (see src/utils/answers.js), so {a|b} marks interchangeable wording.
 //
 // The guide uses the 2017 spellings (soc, vens), so those are the model answers, but the older
@@ -8,6 +9,7 @@
 const A1 = [
   {
     concept: "Subject pronouns",
+    heading: "1. Subject Pronouns",
     sentences: [
       // jo
       ["Yo soy de Barcelona.", "Jo {soc|sóc} de Barcelona."],
@@ -50,6 +52,7 @@ const A1 = [
   },
   {
     concept: "Stressed pronouns",
+    heading: "2. Stressed Pronouns after Prepositions",
     sentences: [
       // mi
       ["Este regalo es para mí.", "Aquest regal és per a mi."],
@@ -90,6 +93,7 @@ const A1 = [
   },
   {
     concept: "Possessives",
+    heading: "3. Possessive Pronouns and Determiners",
     sentences: [
       // el meu
       ["Mi coche es rojo.", "El meu cotxe és vermell."],
@@ -131,6 +135,7 @@ const A1 = [
   },
   {
     concept: "Demonstratives",
+    heading: "4. Demonstrative Pronouns",
     sentences: [
       // aquest
       ["Este jersey es muy caro.", "Aquest jersei és molt car."],
@@ -170,6 +175,7 @@ const A1 = [
 const A2 = [
   {
     concept: "Weak pronoun forms",
+    heading: "1. How Weak Pronouns Change Shape",
     sentences: [
       // reinforced: before a consonant
       ["Me ducho por la mañana.", "Em dutxo {al|pel} matí."],
@@ -189,6 +195,7 @@ const A2 = [
   },
   {
     concept: "Reflexive pronouns",
+    heading: "2. Reflexive Pronouns",
     sentences: [
       // em
       ["Me llamo Anna.", "Em dic Anna."],
@@ -211,6 +218,7 @@ const A2 = [
   },
   {
     concept: "Direct object pronouns",
+    heading: "3. Direct Object Pronouns",
     sentences: [
       // el, l", -lo, "l
       ["¿Conoces a mi hermano? Sí, lo conozco.", "Coneixes el meu germà? Sí, el conec."],
@@ -237,6 +245,7 @@ const A2 = [
   },
   {
     concept: "Indirect object pronouns",
+    heading: "4. Indirect Object Pronouns",
     sentences: [
       // li
       ["Le doy el libro a María.", "Li dono el llibre a la Maria."],
@@ -257,6 +266,7 @@ const A2 = [
   },
   {
     concept: "Interrogatives and relatives",
+    heading: "5. Basic Interrogative & Relative Pronouns",
     sentences: [
       // qui
       ["¿Quién viene a la fiesta?", "Qui ve a la festa?"],
@@ -283,6 +293,7 @@ const A2 = [
 const B1 = [
   {
     concept: "The pronoun ho",
+    heading: "1. The Neutral Pronoun ho",
     sentences: [
       ["¿Sabes que mañana lloverá? Sí, lo sé.", "Saps que demà plourà? Sí, ho sé."],
       ["No lo entiendo.", "No ho entenc."],
@@ -295,6 +306,7 @@ const B1 = [
   },
   {
     concept: "The pronoun en",
+    heading: "2. The Pronoun en",
     sentences: [
       // partitive
       ["¿Tienes hermanos? Sí, tengo dos.", "Tens germans? Sí, en tinc dos."],
@@ -311,6 +323,7 @@ const B1 = [
   },
   {
     concept: "The pronoun hi",
+    heading: "3. The Pronoun hi",
     sentences: [
       // places
       ["¿Vas a la playa? Sí, voy cada día.", "Vas a la platja? Sí, hi vaig cada dia."],
@@ -327,6 +340,7 @@ const B1 = [
   },
   {
     concept: "Combining weak pronouns",
+    heading: "4. Combining Weak Pronouns",
     sentences: [
       // l'hi, la hi, els hi, les hi
       ["¿Le das el libro a Marta? Sí, se lo doy.", "Dones el llibre a la Marta? Sí, l'hi dono."],
@@ -353,6 +367,7 @@ const B1 = [
   },
   {
     concept: "Relative pronouns",
+    heading: "5. Advanced Relative Pronouns",
     sentences: [
       // el qual, la qual, els quals, les quals
       ["La empresa para la que trabajo es internacional.", "L'empresa {per a|per} la qual treballo és internacional."],

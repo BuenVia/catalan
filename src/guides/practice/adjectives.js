@@ -7,6 +7,7 @@
 const A1 = [
   {
     concept: "Two-ending adjectives",
+    heading: "A. Two-Ending Adjectives",
     sentences: [
       ["El chico es alto y la chica también es alta.", "El noi és alt i la noia també és alta."],
       ["Tengo un coche verde.", "Tinc un cotxe verd."],
@@ -26,6 +27,7 @@ const A1 = [
   },
   {
     concept: "One-ending adjectives",
+    heading: "B. One-Ending Adjectives",
     sentences: [
       ["Es un problema fácil.", "És un problema fàcil."],
       ["Es una pregunta fácil.", "És una pregunta fàcil."],
@@ -42,6 +44,7 @@ const A1 = [
   },
   {
     concept: "Plural adjectives",
+    heading: "2. Number Agreement",
     sentences: [
       ["Los chicos son altos.", "Els nois són alts."],
       ["Las chicas son altas.", "Les noies són altes."],
@@ -57,6 +60,7 @@ const A1 = [
   },
   {
     concept: "Adjective placement",
+    heading: "3. Basic Adjective Placement",
     sentences: [
       // after the noun
       ["Tengo un coche rojo.", "Tinc un cotxe vermell."],
@@ -77,6 +81,7 @@ const A1 = [
 const A2 = [
   {
     concept: "Spelling changes",
+    heading: "1. Orthographic Changes",
     sentences: [
       // groc
       ["El coche es amarillo.", "El cotxe és groc."],
@@ -112,6 +117,7 @@ const A2 = [
   },
   {
     concept: "Consonant shifts",
+    heading: "2. Consonant Shifts in Gender",
     sentences: [
       // -u to -va
       ["Tengo un coche nuevo.", "Tinc un cotxe nou."],
@@ -141,6 +147,7 @@ const A2 = [
   },
   {
     concept: "Masculine plurals",
+    heading: "3. Masculine Plural Irregularities",
     sentences: [
       ["Los gatos son grises.", "Els gats són grisos."],
       ["Los pasteles son dulces.", "Els pastissos són dolços."],
@@ -150,6 +157,7 @@ const A2 = [
   },
   {
     concept: "Comparatives",
+    heading: "4. Comparatives",
     sentences: [
       ["Mi hermano es más alto que mi hermana.", "El meu germà és més alt que la meva germana."],
       ["Barcelona es más grande que Girona.", "Barcelona és més gran que Girona."],
@@ -170,6 +178,7 @@ const A2 = [
 const B1 = [
   {
     concept: "Position and meaning",
+    heading: "1. Meaning Changes Based on Position",
     sentences: [
       // gran
       ["Gaudí fue un gran hombre.", "Gaudí va ser un gran home.", ["Gaudí fou un gran home."]],
@@ -193,6 +202,7 @@ const B1 = [
   },
   {
     concept: "Shortened forms",
+    heading: "2. Apocopation",
     sentences: [
       ["Es un buen libro.", "És un bon llibre."],
       ["Ha sido un buen año.", "Ha {estat|sigut} un bon any."],
@@ -204,6 +214,7 @@ const B1 = [
   },
   {
     concept: "Superlatives",
+    heading: "3. Superlatives",
     sentences: [
       // relative
       ["Es la ciudad más bonita del mundo.", "És la ciutat més bonica del món."],
@@ -223,6 +234,7 @@ const B1 = [
   },
   {
     concept: "Adjectives as nouns",
+    heading: "4. Nominalization of Adjectives",
     sentences: [
       ["¿Qué jersey prefieres, el rojo o el azul?", "Quin jersei prefereixes, el vermell o el blau?"],
       ["¿Qué camisa quieres? La blanca.", "Quina camisa vols? La blanca."],
@@ -235,6 +247,7 @@ const B1 = [
   },
   {
     concept: "Invariable adjectives",
+    heading: "5. Compound & Invariable Adjectives",
     sentences: [
       ["Llevo unos pantalones naranja.", "Porto uns pantalons taronja."],
       ["Compro unas camisetas naranja.", "Compro unes samarretes taronja."],

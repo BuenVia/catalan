@@ -4,6 +4,7 @@
 const A1 = [
   {
     concept: "Gender of nouns",
+    heading: "1. Gender of Nouns",
     sentences: [
       // masculine: consonant, -o, -e, -u
       ["El gato es negro.", "El gat és negre."],
@@ -25,6 +26,7 @@ const A1 = [
   },
   {
     concept: "Plurals",
+    heading: "2. Number: Forming Plurals",
     sentences: [
       // add -s
       ["Tengo dos gatos.", "Tinc dos gats."],
@@ -41,6 +43,7 @@ const A1 = [
   },
   {
     concept: "Indefinite articles",
+    heading: "3. Indefinite Articles",
     sentences: [
       // un
       ["Tengo un coche.", "Tinc un cotxe."],
@@ -62,6 +65,7 @@ const A1 = [
   },
   {
     concept: "Definite articles",
+    heading: "4. Definite Articles",
     sentences: [
       // el
       ["El niño juega.", "El nen juga."],
@@ -79,6 +83,7 @@ const A1 = [
   },
   {
     concept: "The apostrophe rule",
+    heading: "The Apostrophe Rule",
     sentences: [
       // l' before a vowel or h
       ["El hombre es alto.", "L'home és alt."],
@@ -99,6 +104,7 @@ const A1 = [
 const A2 = [
   {
     concept: "Contractions",
+    heading: "1. Preposition + Article Contractions",
     sentences: [
       // al, als
       ["Voy al mercado.", "Vaig al mercat."],
@@ -129,6 +135,7 @@ const A2 = [
   },
   {
     concept: "Spelling changes in plurals",
+    heading: "2. Spelling Changes in Plurals and Feminines",
     sentences: [
       // -ca to -ques
       ["Las vacas comen hierba.", "Les vaques mengen herba."],
@@ -148,6 +155,7 @@ const A2 = [
   },
   {
     concept: "More plural rules",
+    heading: "3. Additional Plural Rules",
     sentences: [
       // stressed vowel: -ns
       ["Compro dos panes.", "Compro dos pans."],
@@ -168,6 +176,7 @@ const A2 = [
   },
   {
     concept: "Irregular gender pairs",
+    heading: "4. Irregular Gender Pairs",
     sentences: [
       ["El hombre y la mujer hablan.", "L'home i la dona parlen."],
       ["Hay tres mujeres.", "Hi ha tres dones."],
@@ -183,6 +192,7 @@ const A2 = [
 const B1 = [
   {
     concept: "The personal article",
+    heading: "1. The Personal Article",
     sentences: [
       // en, l' (masculine)
       ["Marc viene mañana.", "{En|El} Marc ve demà."],
@@ -201,6 +211,7 @@ const B1 = [
   },
   {
     concept: "The neuter article",
+    heading: "2. The Neuter Article",
     sentences: [
       ["Lo mejor de todo es que vendrás.", "El millor de tot és que vindràs."],
       ["No sabes lo que pasó ayer.", "No saps el que va passar ahir."],
@@ -212,6 +223,7 @@ const B1 = [
   },
   {
     concept: "Nouns that change meaning with gender",
+    heading: "3. Nouns That Change Meaning According to Gender",
     sentences: [
       // el clau, la clau
       ["Necesito un clavo para el cuadro.", "Necessito un clau per al quadre."],
@@ -238,6 +250,7 @@ const B1 = [
   },
   {
     concept: "Ambiguous and epicene nouns",
+    heading: "4. Nouns of Ambiguous or Epicene Gender",
     sentences: [
       ["Me gusta mucho el mar.", "M'agrada molt {el|la} mar."],
       ["El azúcar está en el armario.", "El sucre {és|està} a l'armari."],
@@ -249,6 +262,7 @@ const B1 = [
   },
   {
     concept: "When to omit articles",
+    heading: "5. When to Omit Articles",
     sentences: [
       // professions after ser
       ["Soy ingeniero.", "{Soc|Sóc} enginyer."],

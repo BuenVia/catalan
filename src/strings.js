@@ -99,7 +99,8 @@ const strings = {
 
   guidePractice: 'Practise',
   guidePracticeLevel: 'Level',
-  guidePracticeCount: (n, total) => `${n} random sentences from ${total}`,
+  guidePracticeConcept: 'Choose a topic',
+  guidePracticeCount: (concept, n) => `${concept}: all ${n} sentences`,
   guideModes: {
     translate: 'Read Spanish, write Catalan',
     listen: 'Hear Catalan, transcribe it',

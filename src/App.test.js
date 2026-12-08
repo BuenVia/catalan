@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import App from './App';
 import lessons from './lessons';
@@ -277,10 +277,23 @@ it('opens a grammar guide and renders its Markdown, offering a retry if it can�
     fireEvent.click(screen.getByRole('button', { name: /Nouns and articles/ }));
     expect(await screen.findByText(/Couldn’t load this guide/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-    expect(
-      await screen.findByRole('heading', { level: 1, name: /Catalan Nouns and Articles/ })
-    ).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Level A1: The Basics' })).toBeInTheDocument();
+    // Only the section on the concept chosen to practise is shown: the level's first by default.
+    expect(await screen.findByRole('heading', { level: 2, name: 'Level A1: The Basics' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: /^1\. Gender of Nouns/ })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 1 })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 3, name: /2\. Number/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: /Gender of nouns/ })).toBeChecked();
+
+    fireEvent.click(screen.getByRole('radio', { name: /Plurals/ }));
+    expect(screen.getByRole('heading', { level: 3, name: /2\. Number: Forming Plurals/ })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 3, name: /^1\. Gender of Nouns/ })).not.toBeInTheDocument();
+
+    // Changing level shows its first concept.
+    fireEvent.click(screen.getByRole('button', { name: 'A2' }));
+    expect(screen.getByRole('radio', { name: /Contractions/ })).toBeChecked();
+    expect(screen.getByRole('heading', { level: 2, name: /^Level A2/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: /1\. Preposition \+ Article Contractions/ })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 2, name: /^Level A1/ })).not.toBeInTheDocument();
     expect(screen.getAllByRole('table').length).toBeGreaterThan(0);
     expect(document.querySelector('.guide').textContent).not.toContain('\\rightarrow');
 
@@ -291,19 +304,21 @@ it('opens a grammar guide and renders its Markdown, offering a retry if it can�
   }
 });
 
-it('practises a guide’s sentences at the chosen level, from Spanish, and saves the best score', async () => {
+it('practises all of a guide’s sentences on the chosen concept and level, from Spanish, and saves the best score', async () => {
   stubGuideDownloads();
   await renderApp(null, '/guides/pronouns');
   expect(screen.getByRole('button', { name: 'A1', pressed: true })).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'B1' }));
   expect(screen.getByRole('button', { name: 'B1', pressed: true })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('radio', { name: /The pronoun en/ }));
+  const set = guides.find((g) => g.id === 'pronouns').practice.B1.find((s) => s.concept === 'The pronoun en');
+  const count = set.exercises.length;
+  expect(screen.getByText(`The pronoun en: all ${count} sentences`)).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole('button', { name: 'Read Spanish, write Catalan' }));
-  expect(screen.getByText(/^Sentence 1 of 20 · /)).toBeInTheDocument();
-  const bySpanish = Object.fromEntries(
-    guides.find((g) => g.id === 'pronouns').practice.B1.map((e) => [e.spanish, e.answer])
-  );
-  for (let i = 0; i < 20; i++) {
+  expect(screen.getByText(new RegExp(`^Sentence 1 of ${count} · `))).toBeInTheDocument();
+  const bySpanish = Object.fromEntries(set.exercises.map((e) => [e.spanish, e.answer]));
+  for (let i = 0; i < count; i++) {
     const prompt = screen.getByText((_, el) => el.classList.contains('prompt'));
     expect(prompt).toHaveAttribute('lang', 'es');
     fireEvent.change(screen.getByPlaceholderText('Your answer in Catalan'), {
@@ -311,22 +326,30 @@ it('practises a guide’s sentences at the chosen level, from Spanish, and saves
     });
     fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
     expect(screen.getByText(i === 0 ? '✗ Incorrect' : '✓ Correct')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: i === 19 ? 'See results' : 'Next sentence' }));
+    fireEvent.click(screen.getByRole('button', { name: i === count - 1 ? 'See results' : 'Next sentence' }));
   }
 
-  expect(screen.getByText('19 / 20')).toBeInTheDocument();
-  expect(screen.getByText('Pronouns B1 · Read Spanish, write Catalan')).toBeInTheDocument();
+  expect(screen.getByText(`${count - 1} / ${count}`)).toBeInTheDocument();
+  expect(screen.getByText('Pronouns B1: The pronoun en · Read Spanish, write Catalan')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Back to the guide' }));
   expect(screen.getByRole('button', { name: 'B1', pressed: true })).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: /Read Spanish, write Catalan · ✓ 19\/20/ })).toBeInTheDocument();
+  expect(screen.getByRole('radio', { name: /The pronoun en/ })).toBeChecked();
+  const best = new RegExp(`Read Spanish, write Catalan · ✓ ${count - 1}/${count}`);
+  expect(screen.getByRole('button', { name: best })).toBeInTheDocument();
+  // The best score is the concept's own.
+  fireEvent.click(screen.getByRole('radio', { name: /The pronoun hi/ }));
+  expect(screen.getByRole('button', { name: 'Read Spanish, write Catalan' })).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'A1' }));
   expect(screen.getByRole('button', { name: 'Read Spanish, write Catalan' })).toBeInTheDocument();
 });
 
-it('sends a guide round at an unknown level back to the guide', async () => {
+it('sends a guide round at an unknown level or concept back to the guide', async () => {
   stubGuideDownloads();
-  await renderApp(null, '/guides/pronouns/practice/C2/translate');
+  await renderApp(null, '/guides/pronouns/practice/C2/subject-pronouns/translate');
   expect(screen.getByRole('button', { name: 'A1', pressed: true })).toBeInTheDocument();
+  cleanup();
+  await renderApp(null, '/guides/pronouns/practice/A1/no-such-concept/translate');
+  expect(screen.getByRole('radio', { name: /Subject pronouns/ })).toBeChecked();
 });
 
 it('opens pages straight from their URLs', async () => {
