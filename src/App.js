@@ -17,7 +17,7 @@ import CompletedLessons, { MIXED_ROUND_SIZE } from './components/CompletedLesson
 import PracticeSession from './components/PracticeSession';
 import Results from './components/Results';
 import GuideList from './components/GuideList';
-import GuideScreen, { GUIDE_ROUND_SIZE } from './components/GuideScreen';
+import GuideScreen from './components/GuideScreen';
 import Calendar from './components/Calendar';
 import Footer from './components/Footer';
 
@@ -38,8 +38,9 @@ const MODES = ['translate', 'listen', 'speak'];
 //   /lessons/:lessonId/practice/:mode         a round of a lesson's sentences
 //   /lessons/:lessonId/practice/conjugate     a verb lesson's six present-tense forms, on their own
 //   /guides                                   the Grammar Guide's list of guides
-//   /guides/:guideId?level=A2                 one grammar guide, with its practice set to a level
-//   /guides/:guideId/practice/:level/:mode    a random selection of a guide's sentences at a level
+//   /guides/:guideId?level=A2&concept=plurals one grammar guide's section on a concept at a level,
+//                                             chosen in its practice panel (the level's first by default)
+//   /guides/:guideId/practice/:level/:concept/:mode  all of a guide's sentences on that concept
 //   /calendari                                a personal calendar; nothing links to it
 // where mode is 'translate', 'listen' or 'speak'. A round's results replace it at the same URL.
 export const paths = {
@@ -51,8 +52,9 @@ export const paths = {
   lesson: (lessonId) => `/lessons/${lessonId}`,
   practice: (lessonId, mode) => `/lessons/${lessonId}/practice/${mode}`,
   guides: () => '/guides',
-  guide: (guideId, level) => `/guides/${guideId}${level ? `?level=${level}` : ''}`,
-  guidePractice: (guideId, level, mode) => `/guides/${guideId}/practice/${level}/${mode}`,
+  guide: (guideId, level, concept) =>
+    `/guides/${guideId}${level ? `?${new URLSearchParams(concept ? { level, concept } : { level })}` : ''}`,
+  guidePractice: (guideId, level, concept, mode) => `/guides/${guideId}/practice/${level}/${concept}/${mode}`,
 };
 
 // The current time, kept fresh enough that cards fall due while a page is open.
@@ -116,13 +118,17 @@ function GuidePage({ progress }) {
   if (!guide) return <Navigate to={paths.guides()} replace />;
   const requested = searchParams.get('level');
   const level = guide.practice?.[requested] ? requested : LEVELS.find((l) => guide.practice?.[l]);
+  const sets = guide.practice?.[level] ?? [];
+  const set = sets.find((s) => s.slug === searchParams.get('concept')) ?? sets[0];
   return (
     <GuideScreen
       guide={guide}
       level={level}
+      set={set}
       onLevel={(l) => setSearchParams({ level: l }, { replace: true })}
-      bestFor={(l) => progress[practiceKey(guide.id, l)]}
-      onPractise={(l, mode) => navigate(paths.guidePractice(guide.id, l, mode))}
+      onConcept={(concept) => setSearchParams({ level, concept }, { replace: true })}
+      bestFor={(l, concept) => progress[practiceKey(guide.id, l, concept)]}
+      onPractise={(l, concept, mode) => navigate(paths.guidePractice(guide.id, l, concept, mode))}
       onBack={() => navigate(paths.guides())}
     />
   );
@@ -324,25 +330,26 @@ function MixedRound({ store, completedAt }) {
   );
 }
 
-// A guide's practice is kept apart from the lessons: its best score per level and mode is saved,
-// but its sentences don't come back for review.
+// A guide's practice is kept apart from the lessons: its best score per level, concept and mode is
+// saved, but its sentences don't come back for review. A round asks all of the concept's sentences.
 function GuideRound({ setProgress }) {
-  const { guideId, level, mode } = useParams();
+  const { guideId, level, concept, mode } = useParams();
   const guide = guides.find((g) => g.id === guideId);
   if (!guide) return <Navigate to={paths.guides()} replace />;
-  const exercises = guide.practice?.[level];
-  if (!exercises || !MODES.includes(mode)) return <Navigate to={paths.guide(guide.id)} replace />;
+  const set = guide.practice?.[level]?.find((s) => s.slug === concept);
+  if (!set || !MODES.includes(mode)) return <Navigate to={paths.guide(guide.id)} replace />;
   return (
     <Round
-      exercises={exercises}
-      roundSize={GUIDE_ROUND_SIZE}
+      exercises={set.exercises}
       mode={mode}
       modeLabels={t.guideModes}
-      title={`${guide.title} ${level}`}
+      title={`${guide.title} ${level}: ${set.concept}`}
       backLabel={t.backToGuide}
-      backTo={paths.guide(guide.id, level)}
+      backTo={paths.guide(guide.id, level, concept)}
       retry
-      onResult={({ correct, total }) => setProgress(saveResult(practiceKey(guide.id, level), mode, correct, total))}
+      onResult={({ correct, total }) =>
+        setProgress(saveResult(practiceKey(guide.id, level, concept), mode, correct, total))
+      }
     />
   );
 }
@@ -397,7 +404,7 @@ function App({ client }) {
           element={<LessonRound key={location.key} store={store} setProgress={setProgress} />}
         />
         <Route
-          path="guides/:guideId/practice/:level/:mode"
+          path="guides/:guideId/practice/:level/:concept/:mode"
           element={<GuideRound key={location.key} setProgress={setProgress} />}
         />
         <Route path="modules/:sectionId/review/:mode" element={<ReviewRound key={location.key} store={store} />} />

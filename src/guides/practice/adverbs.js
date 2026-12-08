@@ -6,6 +6,7 @@
 const A1 = [
   {
     concept: "Adverbs of place",
+    heading: "1. Adverbs of Place",
     sentences: [
       ["Ven aquí, por favor.", "Vine aquí, si us plau."],
       ["Espérame aquí.", "Espera'm aquí."],
@@ -23,6 +24,7 @@ const A1 = [
   },
   {
     concept: "Adverbs of time",
+    heading: "2. Adverbs of Time",
     sentences: [
       ["Ahora estudio catalán.", "Ara estudio català."],
       ["Hoy no trabajo.", "Avui no treballo."],
@@ -39,6 +41,7 @@ const A1 = [
   },
   {
     concept: "Adverbs of quantity",
+    heading: "3. Adverbs of Quantity",
     sentences: [
       // invariable as adverbs
       ["Ellos trabajan mucho.", "Ells treballen molt."],
@@ -58,6 +61,7 @@ const A1 = [
   },
   {
     concept: "Yes, no, also, neither, maybe",
+    heading: "4. Affirmation, Negation, and Doubt",
     sentences: [
       ["Sí, quiero un café.", "Sí, vull un cafè."],
       ["No hablo alemán.", "No parlo alemany."],
@@ -71,6 +75,7 @@ const A1 = [
   },
   {
     concept: "Adverb placement",
+    heading: "5. Basic Placement Rules",
     sentences: [
       ["Hablas bien el catalán.", "Parles bé {el |}català."],
       ["Ella canta muy bien.", "Ella canta molt bé."],
@@ -84,6 +89,7 @@ const A1 = [
 const A2 = [
   {
     concept: "Adverbs with -ment",
+    heading: "1. Forming Adverbs with -ment",
     sentences: [
       ["Conduce rápidamente.", "Condueix ràpidament."],
       ["Camina lentamente.", "Camina lentament."],
@@ -101,6 +107,7 @@ const A2 = [
   },
   {
     concept: "Good and well, bad and badly",
+    heading: "2. Adjective vs. Adverb Pairs",
     sentences: [
       // bo, bé, ben
       ["Es un buen estudiante.", "És un bon estudiant."],
@@ -120,6 +127,7 @@ const A2 = [
   },
   {
     concept: "Double negatives",
+    heading: "3. Double Negatives",
     sentences: [
       ["No veo a nadie.", "No veig ningú."],
       ["No hay nadie en casa.", "No hi ha ningú a casa."],
@@ -133,6 +141,7 @@ const A2 = [
   },
   {
     concept: "Comparing adverbs",
+    heading: "4. Comparatives of Adverbs",
     sentences: [
       ["Ella corre más rápido que yo.", "Ella corre més {ràpidament|ràpid} que jo."],
       ["Vive menos lejos que antes.", "Viu menys lluny que abans."],
@@ -151,6 +160,7 @@ const A2 = [
 const B1 = [
   {
     concept: "Encara and ja",
+    heading: "A. Encara vs. Ja",
     sentences: [
       ["Todavía llueve.", "Encara plou."],
       ["Todavía no he terminado.", "Encara no he acabat."],
@@ -164,6 +174,7 @@ const B1 = [
   },
   {
     concept: "Aleshores, llavors and després",
+    heading: "B. Aleshores / Llavors vs. Després",
     sentences: [
       ["Vivía en Girona; entonces era muy joven.", "Vivia a Girona; {aleshores|llavors} era molt jove."],
       ["Si no vienes, entonces me voy.", "Si no {vens|véns}, {llavors|aleshores} me'n vaig."],
@@ -174,6 +185,7 @@ const B1 = [
   },
   {
     concept: "Només, tan sols and solament",
+    heading: "C. Només vs. Tan sols vs. Solament",
     sentences: [
       ["Solo quería ayudar.", "{Només|Tan sols|Solament} volia ajudar."],
       ["Solo hablo un poco de catalán.", "{Només|Tan sols|Solament} parlo una mica de català."],
@@ -182,6 +194,7 @@ const B1 = [
   },
   {
     concept: "Gaire, molt and gens",
+    heading: "D. Gaire vs. Molt vs. Gens",
     sentences: [
       ["Es muy fácil.", "És molt fàcil."],
       ["No es nada fácil.", "No és gens fàcil."],
@@ -194,6 +207,7 @@ const B1 = [
   },
   {
     concept: "Replacing adverbs with hi and en",
+    heading: "2. Replacing Adverbs with Pronouns",
     sentences: [
       // hi
       ["¿Vas a menudo a la biblioteca? Sí, voy cada día.", "Vas sovint a la biblioteca? Sí, hi vaig cada dia."],
@@ -207,6 +221,7 @@ const B1 = [
   },
   {
     concept: "Adverbial phrases",
+    heading: "3. Essential B1 Adverbial Phrases",
     sentences: [
       ["¡Ya voy, enseguida!", "Ara vinc, de seguida!"],
       ["Vuelvo enseguida.", "Torno de seguida."],

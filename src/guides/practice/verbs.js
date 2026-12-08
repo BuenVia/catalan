@@ -7,6 +7,7 @@
 const A1 = [
   {
     concept: "The three conjugations",
+    heading: "1. The Three Conjugations",
     sentences: [
       ["Me gusta cantar.", "M'agrada cantar."],
       ["Quiero trabajar aquí.", "Vull treballar aquí."],
@@ -18,6 +19,7 @@ const A1 = [
   },
   {
     concept: "Present tense",
+    heading: "2. Present Indicative",
     sentences: [
       // parlar
       ["Hablo catalán.", "{|Jo }parlo català."],
@@ -57,6 +59,7 @@ const A1 = [
   },
   {
     concept: "Essential irregular verbs",
+    heading: "3. Essential Irregular Verbs in the Present",
     sentences: [
       // ser
       ["Soy de Valencia.", "{|Jo }{soc|sóc} de València."],
@@ -91,6 +94,7 @@ const A1 = [
   },
   {
     concept: "Ser and estar",
+    heading: "4. Ser vs. Estar",
     sentences: [
       // ser
       ["Soy catalán.", "{|Jo }{soc|sóc} català."],
@@ -107,6 +111,7 @@ const A1 = [
   },
   {
     concept: "Reflexive verbs",
+    heading: "5. Reflexive Verbs",
     sentences: [
       ["Me levanto a las siete.", "{Em llevo|M'aixeco} a les set."],
       ["¿Cuándo te levantas?", "Quan {et lleves|t'aixeques}?"],
@@ -122,6 +127,7 @@ const A1 = [
 const A2 = [
   {
     concept: "The periphrastic past",
+    heading: "1. The Periphrastic Preterite",
     sentences: [
       ["Ayer fui al cine.", "Ahir vaig anar al {cinema|cine}."],
       ["Ayer trabajé mucho.", "Ahir vaig treballar molt."],
@@ -136,6 +142,7 @@ const A2 = [
   },
   {
     concept: "The present perfect",
+    heading: "2. The Present Perfect",
     sentences: [
       ["Hoy he trabajado mucho.", "Avui he treballat molt."],
       ["Hoy he dormido bien.", "Avui he dormit bé."],
@@ -155,6 +162,7 @@ const A2 = [
   },
   {
     concept: "The imperfect",
+    heading: "3. The Imperfect",
     sentences: [
       ["Antes hablaba poco catalán.", "Abans parlava poc català."],
       ["Mis padres trabajaban mucho.", "Els meus pares treballaven molt."],
@@ -172,6 +180,7 @@ const A2 = [
   },
   {
     concept: "The future",
+    heading: "4. The Simple Future",
     sentences: [
       ["Mañana hablaré con ella.", "Demà parlaré amb ella."],
       ["¿Perderás el tren?", "Perdràs el tren?"],
@@ -189,6 +198,7 @@ const A2 = [
   },
   {
     concept: "The imperative",
+    heading: "5. The Affirmative Imperative",
     sentences: [
       // tu
       ["¡Habla más alto!", "Parla més {fort|alt}!"],
@@ -216,6 +226,7 @@ const A2 = [
 const B1 = [
   {
     concept: "The conditional",
+    heading: "1. The Conditional",
     sentences: [
       ["Hablaría con él.", "Parlaria amb ell."],
       ["Me gustaría ir al cine.", "M'agradaria anar al {cinema|cine}."],
@@ -231,6 +242,7 @@ const B1 = [
   },
   {
     concept: "The present subjunctive",
+    heading: "2. The Present Subjunctive",
     sentences: [
       ["Quiero que vengas a la fiesta.", "Vull que vinguis a la festa."],
       ["Cuando tenga dinero, compraré un piso.", "Quan tingui diners, compraré un pis."],
@@ -253,6 +265,7 @@ const B1 = [
   },
   {
     concept: "The imperfect subjunctive",
+    heading: "3. The Imperfect Subjunctive",
     sentences: [
       ["Si fuera rico, no trabajaría.", "Si fos ric, no treballaria."],
       ["Si tuviera tiempo, viajaría más.", "Si tingués temps, viatjaria més."],
@@ -267,6 +280,7 @@ const B1 = [
   },
   {
     concept: "Verbal periphrases",
+    heading: "4. Essential Verbal Periphrases",
     sentences: [
       // haver de, caldre
       ["Tienes que estudiar más.", "Has d'estudiar més."],
@@ -291,6 +305,7 @@ const B1 = [
   },
   {
     concept: "Past participle agreement",
+    heading: "5. Agreement of the Past Participle",
     sentences: [
       ["¿Has visto a María? Sí, la he visto.", "Has vist la Maria? Sí, l'he vista."],
       ["¿Has escrito la carta? Sí, la he escrito.", "Has escrit la carta? Sí, l'he escrita."],
